@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A sharp negative answer to Martinez's largest-prime question for commuting pi-elements},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Finite groups; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Op}{O_\pi}
+\title{A sharp negative answer to Mart\'inez's\\largest-prime question for commuting $\pi$-elements}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mart\'inez's open question (arXiv:2307.09868v3, \S4, p.~16, after Theorem~4.7)
+has a sharp negative answer: in $S_3\times C_q$, for every prime $q\ge5$,
+an element of order $2q$ outside the $\{2,q\}$-core centralizes half of the
+$\{2,q\}$-elements, exceeding $1/q$.
+A direct-product formula explains why a central factor can increase the
+largest order prime without changing this proportion.
+We also give a quotient criterion for the companion smallest-order-prime question,
+which yields an affirmative answer for solvable groups.
+\end{abstract}
+
+\section{The question and a product formula}
+Mart\'inez \cite[Theorem~A]{M} proved that an element outside the
+$\pi$-core centralizes at most $1/\min\pi$ of the $\pi$-elements of a finite group.
+Replacing $\min\pi$ by the largest prime dividing the element's order is impossible,
+even in solvable groups: a central cyclic factor can introduce an arbitrarily
+large prime without changing the commuting proportion.
+
+Let $G$ be finite and $\pi$ a nonempty set of primes. Write $G_\pi$ for the elements
+whose orders have no prime divisor outside $\pi$, including the identity, and
+$\Op(G)$ for the largest normal $\pi$-subgroup. Put
+\[
+ C_G(x)_\pi=C_G(x)\cap G_\pi,\qquad
+ f_\pi(G,x)=\frac{|C_G(x)_\pi|}{|G_\pi|}.
+\]
+For $\pi=\{p\}$, Burness, Guralnick, Moret\'o and Navarro
+\cite[Theorem~C]{B} established $f_\pi(G,x)\le1/p$ for
+$x\in G_\pi\setminus O_p(G)$.
+Mart\'inez's extension to arbitrary $\pi$ is Theorem~A above. He writes
+\cite[\S4, p.~16]{M}, ``it remains as an open question whether Theorem A holds
+with $\le 1/q$, where $q$ is the largest prime dividing $o(x)$.''
+His later thesis \cite[\S6.5, p.~115, Conjecture~6.23]{T} asserts exactly this bound
+for $x\in G_\pi\setminus\Op(G)$.
+
+\begin{theorem}\label{product}
+Let $H$ and $K$ be finite groups. Then
+\[
+ (H\times K)_\pi=H_\pi\times K_\pi,\qquad
+ \Op(H\times K)=\Op(H)\times\Op(K).
+\]
+For $h\in H_\pi$ and $a\in K_\pi$,
+\[
+ f_\pi(H\times K,(h,a))=f_\pi(H,h)f_\pi(K,a).
+\]
+In particular, if $K$ is a $\pi$-group, then
+\[
+ \Op(H\times K)=\Op(H)\times K,\qquad
+ f_\pi(H\times K,(h,a))=
+ \frac{f_\pi(H,h)}{[K:C_K(a)]}.
+\]
+For such $K$ and $h\notin\Op(H)$, the element $(h,a)$ is outside the core,
+and its fraction equals $f_\pi(H,h)$ if and only if $a\in Z(K)$.
+\end{theorem}
+\begin{proof}
+The order of $(h,a)$ is $\operatorname{lcm}(o(h),o(a))$, proving the first identity.
+The projections of a normal $\pi$-subgroup of $H\times K$ are normal
+$\pi$-subgroups of the factors, so it lies in $\Op(H)\times\Op(K)$.
+This product is itself a normal $\pi$-subgroup, proving the second identity.
+Finally
+\[
+ C_{H\times K}((h,a))_\pi=C_H(h)_\pi\times C_K(a)_\pi.
+\]
+Taking cardinalities gives the product formula. If $K$ is a $\pi$-group,
+then $K_\pi=K$ and $\Op(K)=K$. The last assertion follows because
+$f_\pi(H,h)>0$ and $[K:C_K(a)]=1$ exactly when $a$ is central.
+\end{proof}
+
+\begin{corollary}\label{sharp}
+Let $q\ge5$ be prime, $\pi=\{2,q\}$, $t=(12)\in S_3$, and $K$ a finite
+$\pi$-group with an element $a$ of order $q$. In $G=S_3\times K$,
+\[
+ \Op(G)=1\times K,\quad (t,a)\notin\Op(G),\quad
+ o((t,a))=2q,\quad f_\pi(G,(t,a))=\frac1{2[K:C_K(a)]}.
+\]
+Thus $K=C_q$ gives the sharp value $1/2>1/q$, and
+$K=D_{2q}=\langle a,s\mid a^q=s^2=1,\ sas^{-1}=a^{-1}\rangle$
+gives $1/4>1/q$. The latter $a$ is noncentral.
+\end{corollary}
+\begin{proof}
+A normal $\pi$-subgroup of $S_3$ contains no $3$-cycle. If it contained a
+transposition, normality would give all three transpositions and hence their
+products, including a $3$-cycle. Therefore $\Op(S_3)=1$.
+There are four $\pi$-elements in $S_3$: the identity and the three transpositions.
+Exactly the identity and $t$ commute with $t$, so $f_\pi(S_3,t)=1/2$.
+Theorem~\ref{product} gives the core and the fraction, and the least common multiple
+of $2$ and $q$ is $2q$.
+For cyclic $K$ the index is one. For $D_{2q}$ the rotations centralize $a$ and
+all reflections invert it. Since $a\ne a^{-1}$, its centralizer is
+$\langle a\rangle$, of index two. Finally $q\ge5$ makes both fractions larger
+than $1/q$. The value $1/2$ attains Mart\'inez's Theorem~A.
+\end{proof}
+The same underlying dihedral products occur in
+\cite[Example~3.3]{D} in the study of averaged Sylow commuting probabilities.
+
+\begin{corollary}\label{obstruction}
+The largest-prime question on p.~16 of \cite{M} is answered negatively, and
+Conjecture~6.23 of \cite{T} is refuted by an explicit counterexample for every
+prime $q\ge5$. The question on p.~2 of \cite{M} about removing the hypothesis
+that $F^*(G)$ is a $\pi'$-group from Theorem~B is also answered negatively,
+even if $x\notin\Op(G)$ is retained. No bound depending only on the largest
+prime divisor $q$ of $o(x)$ and tending to zero as $q\to\infty$ can hold for
+all $x\in G_\pi\setminus\Op(G)$, even when $G$ is solvable with $Z(G)=1$.
+\end{corollary}
+\begin{proof}
+Use the cyclic case of Corollary~\ref{sharp} for arbitrarily large primes $q$.
+Its fraction is always $1/2$. Both cyclic and dihedral examples have a normal
+cyclic subgroup $1\times\langle a\rangle$ of order $q$, contained in the Fitting
+subgroup and hence in the generalized Fitting subgroup $F^*(G)$.
+Thus these examples do not meet the hypothesis of Theorem~B.
+For the last claim use the dihedral fraction $1/4$ instead.
+The center of $S_3$ is trivial; a central element of $D_{2q}$ must be a rotation
+$a^i$, and commuting with $s$ gives $2i=0$ modulo $q$, hence $i=0$.
+The product therefore has trivial center. Both factors have cyclic commutator
+subgroups, so their product is solvable.
+\end{proof}
+
+\section{The companion question and the quotient by the core}
+On p.~2, Mart\'inez also writes, ``We do not know if Theorem A holds by replacing
+the smallest prime in $\pi$ by the smallest prime dividing $o(x)$.''
+The product examples leave this question intact: $(t,a)$ has order two modulo
+the core. For $n>1$, let $\ell(n)$ and $P(n)$ be its least and greatest prime divisors.
+
+\newpage
+\begin{proposition}\label{reduce}
+The following assertions are equivalent when quantified over all finite groups
+and all nonempty prime sets $\pi$:
+\begin{enumerate}
+\item For $x\in G_\pi\setminus\Op(G)$,
+$f_\pi(G,x)\le1/\ell(o(x))$.
+\item For $x\in G_\pi\setminus N$, where $N=\Op(G)$,
+$f_\pi(G,x)\le1/P(o(xN))$.
+\item If $\Op(H)=1$ and $v\in H$ has prime order $r\in\pi$, then
+$f_\pi(H,v)\le1/r$.
+\end{enumerate}
+Each assertion holds on the class of solvable groups. More generally, the bound
+in (2) holds whenever $F^*(G/\Op(G))$ is a $\pi'$-group.
+\end{proposition}
+\begin{proof}
+Set $H=G/N$ and $u=xN\ne1$. A normal $\pi$-subgroup of $H$ lifts to a normal
+$\pi$-subgroup of $G$, so $\Op(H)=1$.
+An element of $G$ is a $\pi$-element if and only if its image is: its order is
+the order of its image times the order of the intersection of its cyclic subgroup
+with $N$. Hence $|G_\pi|=|N||H_\pi|$.
+Commuting with $x$ implies commuting with $u$ after projection, so
+$|C_G(x)_\pi|\le|N||C_H(u)_\pi|$. Consequently
+\begin{equation}\label{quotient}
+ f_\pi(G,x)\le f_\pi(H,u),
+\end{equation}
+as in \cite[Lemma~2.1(i)]{M}.
+
+Assertion (1) implies (3) by taking $G=H$ and $x=v$.
+For (3)$\Rightarrow$(2), put $r=P(o(u))$ and $v=u^{o(u)/r}$.
+Then $v$ has order $r$, and $C_H(u)\subseteq C_H(v)$.
+Thus (3) and \eqref{quotient} give
+$f_\pi(G,x)\le f_\pi(H,u)\le f_\pi(H,v)\le1/r$.
+This power argument is also used in \cite[proof of Theorem~3.3]{M}.
+Finally $r$ divides $o(x)$ and hence $r\ge\ell(o(x))$, proving (2)$\Rightarrow$(1).
+
+If $F^*(H)$ is a $\pi'$-group, Mart\'inez's Theorem~B applies directly to $H,u$
+and gives (2). If $G$ is solvable, so is $H$; its generalized Fitting subgroup
+is its Fitting subgroup $F(H)$, since it has no nontrivial perfect subgroup.
+Each Sylow subgroup of the nilpotent characteristic subgroup $F(H)$ is
+characteristic in $F(H)$ and therefore normal in $H$. A Sylow subgroup for a
+prime in $\pi$ would lie in $\Op(H)=1$, so $F^*(H)$ is a $\pi'$-group.
+The same deductions prove (1)--(3) on this class.
+\end{proof}
+
+The general companion question is therefore reduced to prime-order elements in
+nonsolvable groups with trivial $\pi$-core. The thesis's neighboring
+Conjectures~6.24--6.25 concern averages over $p$-elements and pairs of Sylow
+subgroups; they are not covered by these fixed-element formulas.
+
+\paragraph{Verification scope.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/0def2240feb17ff35f3385ef997fe2d8a5be5d66/D5/S3/FiniteGroups/Frobenius/MartinezLargestOrderPrimeCommutingRefutation.lean}{pinned Lean source},
+\texttt{family\_counterexample} establishes the dihedral case of
+Corollary~\ref{sharp} for all primes $q\ge5$, and \texttt{result} gives the
+contradiction at $q=5$, with $10$ centralizing elements among $40$ eligible elements.
+Theorem~\ref{product}, the cyclic equality and sharpness, Corollary~\ref{obstruction}
+and Proposition~\ref{reduce} have the written proofs above.
+The accompanying Rust program checks the element orders and counts for the cyclic
+and dihedral examples for all $23$ primes from $5$ through $97$.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{D} E. Detomi, D. Senise and P. Shumyatsky,
+\emph{Finite groups with high commuting probability for Sylow subgroups},
+preprint (21 May 2026), \href{https://arxiv.org/abs/2605.22955v1}{arXiv:2605.22955v1}.
+\bibitem{B} T.~C. Burness, R. Guralnick, A. Moret\'o and G. Navarro,
+\emph{On the commuting probability of $p$-elements in a finite group},
+Algebra Number Theory \textbf{17} (2023), 1209--1229.
+\href{https://doi.org/10.2140/ant.2023.17.1209}{doi:10.2140/ant.2023.17.1209}.
+\bibitem{M} J. Mart\'inez, \emph{On the commuting probability of
+$\pi$-elements in finite groups}, Math. Nachr. \textbf{297} (2024), 2287--2301.
+\href{https://doi.org/10.1002/mana.202300338}{doi:10.1002/mana.202300338}.
+Page references follow \href{https://arxiv.org/pdf/2307.09868v3}{arXiv:2307.09868v3}.
+\bibitem{T} J. Mart\'inez Madrid, \emph{Values of characters and orders of elements},
+PhD thesis, Universitat de Val\`encia (2025), \S6.5.
+\href{https://hdl.handle.net/10550/111507}{hdl:10550/111507}.
+\end{thebibliography}
+\endgroup
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
